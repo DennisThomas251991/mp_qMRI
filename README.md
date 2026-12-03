@@ -1,10 +1,15 @@
-# Frankfurt mp_qMRI (Multi-parametric Quantitative MRI) Pipeline
+# README.md
+# Frankfurt mpqMRI (Multi-parametric Quantitative MRI) Pipeline
 
-This repository provides code and Docker environments for post-processing multi-parametric quantitative MRI (mp_qMRI) data, including B1, T1, T2*, H2O, and QSM mapping. The pipeline is designed for vendor-based protocols and supports both Windows and Docker-based workflows.
+This repository provides the docker container for post-processing of multi-parametric quantitative MRI (mpqMRI) data, including B1, T1, T2*, H2O, and QSM mapping.
 
 ## Authors
 
-- Dennis C. Thomas & Mariem Ghazouani  
+- Dennis C. Thomas
+  Neuroradiology Research Group, Co-BIC, University Hospital Frankfurt
+- Mariem Ghazouani
+  Neuroradiology Research Group, Co-BIC, University Hospital Frankfurt
+- Alex Usoskin
   Neuroradiology Research Group, Co-BIC, University Hospital Frankfurt
 
 ## Citation
@@ -15,27 +20,12 @@ Dennis C Thomas, Ralf Deichmann, Ulrike Nöth, Christian Langkammer, Mónica Fer
 "A fast protocol for multi-center, multi-parametric quantitative MRI studies in brain tumor patients using vendor sequences,"  
 Neuro-Oncology Advances, 2024;, vdae117, [https://doi.org/10.1093/noajnl/vdae117](https://doi.org/10.1093/noajnl/vdae117)
 
+If QSM mapping is also used, please also cite:
+
 The QSM mapping code is based on the Graz TGV QSM Algorithm:  
 Langkammer, C; Bredies, K; Poser, BA; Barth, M; Reishofer, G; Fan, AP; Bilgic, B; Fazekas, F; Mainero; C; Ropele, S  
 "Fast Quantitative Susceptibility Mapping using 3D EPI and Total Generalized Variation."  
 Neuroimage. 2015 May 1;111:622-30. [doi:10.1016/j.neuroimage.2015.02.041](https://doi.org/10.1016/j.neuroimage.2015.02.041)
-
-## Repository Structure
-
-- `mp_qMRI_python_codes/`  
-  Python scripts for running the pipeline on Windows.
-
-- `mpqMRI_Docker_v1/`  
-  Docker-based pipeline for cross-platform reproducibility.
-
-- `mpqMRI_kaapana_v1/`  
-  Alternative Docker pipeline with additional integration.
-
-- `Detailed_instructions.txt`  
-  Step-by-step user guide for setup and running the pipeline.
-
-- `README.md`  
-  This file.
 
 ## Getting Started
 
@@ -43,64 +33,101 @@ Neuroimage. 2015 May 1;111:622-30. [doi:10.1016/j.neuroimage.2015.02.041](https:
 
 - Docker Desktop: [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 - Git
-- Python 3 (if running without Docker)
 
-### Quick Start (Docker)
-The following is only a quick guideline to understand how to run the codes. We recommend going through the "Detailed_instructions.txt" and following the steps detailed there.
+### How to Build the Docker Image
 
-1. **Clone the repository:**
-    ```
-    git clone https://github.com/DennisThomas251991/mp_qMRI.git
-    cd mp_qMRI/mpqMRI_Docker_v1
-    ```
+From the folder containing your Dockerfile:
 
-2. **Build the Docker image:**
-    ```
-    docker build -t qcet .
-    ```
+```
+docker build -t mpqmri-pipeline .
+```
 
-3. **Prepare your input data folder**  
-   The folder should contain the following files (either `.nii` or `.nii.gz`):
-   - M0w_mag
-   - T1w_mag
-   - M0w_pha
-   - T1w_pha
-   - B1_1
-   - B1_2
+### Input Folder Structure
 
-4. **Run the pipeline:**
-    ```
-    docker run -it --name mpqMRI -v "path_to_your_input_folder:/app/input" qcet python3 /app/script_qCET.py --input-folder /app/input
-    ```
+- Place your DICOM or NIfTI files in a folder (e.g., `/path/to/input`).
+- For DICOM, the script will convert to NIfTI automatically.
 
-   For advanced parameter control, use:
-    ```
-    docker run -it --name mpqMRI -v "path_to_your_input_folder:/app/input" qcet python3 /app/script_user_interaction_test.py --input-folder /app/input
-    ```
+### Input Requirements
 
-5. **Outputs**  
+If your input data is **DICOM**, simply place all DICOM files in the input folder. The pipeline will convert them to NIfTI and organize them automatically.
+
+If your input data is **NIfTI**, the following files must be present in your input folder, with these exact names (either `.nii` or `.nii.gz`):
+
+    M0w_mag.nii / M0w_mag.nii.gz
+    T1w_mag.nii / T1w_mag.nii.gz
+    M0w_pha.nii / M0w_pha.nii.gz
+    T1w_pha.nii / T1w_pha.nii.gz
+    B1_1.nii   / B1_1.nii.gz
+    B1_2.nii   / B1_2.nii.gz
+
+**All six files are required.**  
+If any are missing or named differently, the pipeline will stop with an error.
+
+Place these files directly in your input folder (not in subfolders).
+
+---
+
+For DICOM input, no specific filenames are required.
+
+For NIfTI input, filenames must match exactly as above.
+
+### How to Run the Pipeline
+
+Replace `/path/to/input` with your actual data folder.
+
+```
+docker run -it --rm -v /path/to/input:/data mpqmri-pipeline --input-folder /data --interactive
+```
+
+### Interactive Mode
+
+- The script will prompt you to change parameters if you wish.
+- Press ENTER to accept defaults or type new values.
+
+You can add other arguments as needed, e.g.:
+
+```
+docker run -it --rm -v /path/to/input:/data mpqmri-pipeline --input-folder /data --Vendor Siemens --B1_mapping_method "Fast EPI" --interactive
+```
+
+### Command-Line Arguments
+
+- --input-folder (required): Path to the input folder containing files to be processed.
+- --Input_data_type: Input data type: 'DICOM' (default) or 'Nifti'.
+- --Vendor: 'Siemens' (default) or 'Philips'.
+- --Philips_acquisition_method: 'Combined FA acquisition' (default) or 'Separate FA acquisition'.
+- --Bias_field_corr_method: Bias Field correction method 'SPM' (default) or 'FSL'.
+- --FA1, --FA2: Flip angles (default 5, 32).
+- --TR1, --TR2: Repetition times in ms (default 30, 30).
+- --nTE: Number of echo times to be used for T1-Mapping (default 2).
+- --x0: x0 value in ms (default 1000).
+- --phantom: Use phantom (default False)
+- --masking: Apply masking (Default: True)
+- --b1plus_mapping: Perform B1+ mapping (Default: True)
+- --corr_for_imperfect_spoiling: Correct for imperfect spoiling (Default: True)
+- --Phantom_mask_threshold_B1mapping, --Phantom_mask_threshold_T1mapping: Thresholds for B1 and T1 mapping phantom masks(default 100).
+- --spoil_increment: Spoil increment (default 50).
+- --slices: Slices (default all).
+- --echotimes: Echo times in ms (default [3.2, 7.7, 12.2, 16.7, 21.2, 25.7]).
+- --QSM_average_echoes_qsm: Echoes for QSM averaging (default [3, 4, 5, 6]).
+- --coregister_mGREs: Coregister mGREs: True/False (default False).
+- --B1map_orientation: Orientation of the B1 map: 'Sag' or 'Tra' (default 'Tra').
+- --complex_interpolation: Use complex interpolation: True/False (default False).
+- --B1_mapping_method: B1 mapping method: 'Fast EPI' (default) or 'Volz 2010'.
+- --QSM_mapping: Perform QSM mapping (QSM is only performed if Phantom is False): True/False (default True).
+- --sequence_names: use legacy (sequence_names=flexible) or the new standardized (sequence_names=fixed) naming scheme during Preprocessing
+- --jip_processing: Flag has to be set to true when running the container in JIP
+- --b1_epi_echotime: Change echo time (in ms) for B1 EPIs. If not provided, vendor-defaults are used.
+- --skullstrip_all_final_and_interm_files: Skullstrip all files in the Final_qMRI_maps and intermediate_files folders for anonymization. Does not skullstrip files in the folder original_niftis
+- --help: Show this help message and exit
+
+### **Outputs**  
    - Final quantitative maps are saved in `Final_qMRI_maps` inside the output folder.
    - Intermediate files are moved to `intermediate_files`.
-   - `map_info.txt` describes the output maps.
-   - `info.txt` logs the parameters used for processing.
-
-### Running on Windows
-
-See [Detailed_instructions.txt](../Detailed_instructions.txt) and run:
-
-```
-python Script_mpqMRI.py
-```
-
-Edit paths and parameters in the script to match your data.
-
-## Support
-
-For more details, see the source code or contact the authors.  
-GitHub repository: [https://github.com/DennisThomas251991/mp_qMRI](https://github.com/DennisThomas251991/mp_qMRI)
+   - `info.txt` logs the arguments used when starting the container, metadata from a nifti file and the description of the files in `Final_qMRI_maps`
+   - original_niftis contains the unchanged niftis that were either already provided or generated by dcm2niix
 
 ---
 
 **Note:**  
 - The pipeline uses FSL, SPM, and the Graz TGV QSM algorithm.  
-- See the respective folders and scripts for more details
