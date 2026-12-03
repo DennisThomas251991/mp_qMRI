@@ -43,7 +43,7 @@ git clone https://github.com/DennisThomas251991/mp_qMRI.git
 ```
 ### How to Build the Docker Image
 
-Open a terminal and naviagate to the folder containing your Dockerfile (the "mpqmri" folder in the cloned folder). Then type:
+Open a terminal and naviagate to the folder containing your Dockerfile (the "mp_qMRI/mpqmri" folder). Then type:
 
 ```
 docker build -t mpqmri-pipeline .
