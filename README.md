@@ -56,7 +56,14 @@ docker build -t mpqmri-pipeline .
 
 ### Input Requirements
 
-If your input data is **DICOM**, simply place all DICOM files in the input folder. The pipeline will convert them to NIfTI and organize them automatically.
+If your input data is **DICOM**, simply place all DICOM files in the input folder. The pipeline will convert them to NIfTI and organize them automatically. It is important to note that in the DICOMS, the code expects only:
+
+one Flip_angle = 32deg (Mag and Phase), 
+one Flip_angle = 05deg (Mag and Phase), 
+one Flip_angle = 45deg (Mag), 
+one Flip_angle = 90deg (Mag)
+
+If there are more replicas of the same sequence, the code might either use the wrong files or throw an error
 
 If your input data is **NIfTI**, the following files must be present in your input folder, with these exact names (either `.nii` or `.nii.gz`):
 
