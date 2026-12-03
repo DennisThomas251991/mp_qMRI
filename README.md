@@ -85,7 +85,7 @@ For DICOM input, no specific filenames are required.
 
 For NIfTI input, filenames must match exactly as above.
 
-### How to Run the Pipeline (Approx time required to run the pipeline: 8 min without QSN, 16 min with QSM)
+### How to Run the Pipeline (Approx time required to run the pipeline: 8 min without QSM, 16 min with QSM)
 
 Replace `/path/to/input` with your actual data folder. Run:
 
