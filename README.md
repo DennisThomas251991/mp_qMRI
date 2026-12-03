@@ -41,7 +41,7 @@ Open a terminal, navigate to a desired folder and run:
 ```
 git clone https://github.com/DennisThomas251991/mp_qMRI.git
 ```
-### How to Build the Docker Image
+### How to Build the Docker Image (Approx time required to build: 20 min) (THIS NEEDS TO BE DONE only once in a Computer)
 
 Open a terminal and naviagate to the folder containing your Dockerfile (the "mp_qMRI/mpqmri" folder). Then type:
 
@@ -85,7 +85,7 @@ For DICOM input, no specific filenames are required.
 
 For NIfTI input, filenames must match exactly as above.
 
-### How to Run the Pipeline
+### How to Run the Pipeline (Approx time required to run the pipeline: 8 min without QSN, 16 min with QSM)
 
 Replace `/path/to/input` with your actual data folder. Run:
 
