@@ -1,5 +1,6 @@
 # Use official Ubuntu base image
-FROM local-only/base-python-cpu:latest
+FROM ubuntu:20.04
+# FROM local-only/base-python-cpu:latest
 
 LABEL IMAGE="mpqmri-workflow"
 LABEL VERSION="0.6.1"
