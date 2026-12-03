@@ -90,7 +90,7 @@ For NIfTI input, filenames must match exactly as above.
 Replace `/path/to/input` with your actual data folder. Run:
 
 ```
-docker run -it --rm -v /path/to/input:/data mpqmri-pipeline --input-folder /data --interactive
+docker run -it --rm -v "/path/to/input:/data" mpqmri-pipeline --input-folder /data --interactive
 ```
 
 ### Interactive Mode
