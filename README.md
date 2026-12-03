@@ -1,5 +1,5 @@
 # README.md
-# Frankfurt mpqMRI (Multi-parametric Quantitative MRI) Pipeline
+# Frankfurt mpqMRI (multi-parametric Quantitative MRI) Pipeline
 
 This repository provides the docker container for post-processing of multi-parametric quantitative MRI (mpqMRI) data, including B1, T1, T2*, H2O, and QSM mapping.
 
