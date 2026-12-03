@@ -34,9 +34,16 @@ Neuroimage. 2015 May 1;111:622-30. [doi:10.1016/j.neuroimage.2015.02.041](https:
 - Docker Desktop: [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 - Git
 
+### Clone the current repository
+
+Open a terminal, navigate to a desired folder and run:
+
+```
+git clone https://github.com/DennisThomas251991/mp_qMRI.git
+```
 ### How to Build the Docker Image
 
-Open a terminal and naviagate to the folder containing your Dockerfile (the "mpqmri" folder). Then type:
+Open a terminal and naviagate to the folder containing your Dockerfile (the "mpqmri" folder in the cloned folder). Then type:
 
 ```
 docker build -t mpqmri-pipeline .
