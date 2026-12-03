@@ -36,7 +36,7 @@ Neuroimage. 2015 May 1;111:622-30. [doi:10.1016/j.neuroimage.2015.02.041](https:
 
 ### How to Build the Docker Image
 
-From the folder containing your Dockerfile:
+Open a terminal and naviagate to the folder containing your Dockerfile (the "mpqmri" folder). Then type:
 
 ```
 docker build -t mpqmri-pipeline .
@@ -73,7 +73,7 @@ For NIfTI input, filenames must match exactly as above.
 
 ### How to Run the Pipeline
 
-Replace `/path/to/input` with your actual data folder.
+Replace `/path/to/input` with your actual data folder. Run:
 
 ```
 docker run -it --rm -v /path/to/input:/data mpqmri-pipeline --input-folder /data --interactive
