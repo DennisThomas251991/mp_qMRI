@@ -128,7 +128,7 @@ docker run -it --rm -v /path/to/input:/data mpqmri-pipeline --input-folder /data
 - --B1map_orientation: Orientation of the B1 map: 'Sag' or 'Tra' (default 'Tra').
 - --complex_interpolation: Use complex interpolation: True/False (default False).
 - --B1_mapping_method: B1 mapping method: 'Fast EPI' (default) or 'Volz 2010'.
-- --QSM_mapping: Perform QSM mapping (QSM is only performed if Phantom is False): True/False (default True).
+- --QSM_mapping: Perform QSM mapping (QSM is only performed if Phantom is False): True/False (default False).
 - --sequence_names: use legacy (sequence_names=flexible) or the new standardized (sequence_names=fixed) naming scheme during Preprocessing
 - --jip_processing: Flag has to be set to true when running the container in JIP
 - --b1_epi_echotime: Change echo time (in ms) for B1 EPIs. If not provided, vendor-defaults are used.
